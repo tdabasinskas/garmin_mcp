@@ -183,7 +183,9 @@ _MAX_WAYPOINTS = 25
 
 # Course point types the Course Creator offers
 # (connect.garmin.com/web-data/course-points/coursePointsData.json), minus the
-# start/finish markers and generated distance markers it adds itself.
+# start/finish markers and generated distance markers it adds itself, and minus
+# BIKE_SHOP_AND_REPAIR, RESTAURANT, RESTROOM, TRANSPORTATION, WATER_STOP and
+# WINERY_OR_BREWERY, which the save endpoint refuses (HTTP 500 or "deprecated").
 _COURSE_POINT_TYPES = frozenset(
     """
     GENERIC INFO SERVICE
@@ -193,9 +195,8 @@ _COURSE_POINT_TYPES = frozenset(
     TRANSITION CHECKPOINT MEETING_SPOT CAMPSITE SHELTER REST_AREA RACE_OBSTACLE_START
     RACE_OBSTACLE_END SUMMIT TUNNEL BRIDGE VALLEY OVERLOOK STORE
     ALERT DANGER OBSTACLE CROSSING STEEP_INCLINE SHARP_CURVE
-    CONVENIENCE RESTROOM WATER_STOP COFFEE_SHOP BIKE_SHOP_AND_REPAIR PARK WINERY_OR_BREWERY
-    BANK_OR_ATM RESTAURANT EMERGENCY RECREATION ATTRACTION LODGING TRANSPORTATION SHOPPING
-    COMMUNITY
+    CONVENIENCE COFFEE_SHOP PARK BANK_OR_ATM EMERGENCY RECREATION ATTRACTION LODGING
+    SHOPPING COMMUNITY
     """.split()
 )
 # The Creator's limits; devices show at most 15 characters of a point's name.
@@ -227,7 +228,11 @@ class Waypoint(BaseModel):
         description="Course point name shown on the watch (devices show 15 characters).",
     )
     type: Optional[Literal[tuple(sorted(_COURSE_POINT_TYPES))]] = Field(
-        None, description="Course point type; GENERIC when a name is given without one."
+        None,
+        description=(
+            "Course point type; GENERIC when a name is given without one. "
+            "Use FOOD for a restaurant or bar."
+        ),
     )
     note: Optional[str] = Field(
         None, max_length=_COURSE_POINT_NOTE_MAX, description="Course point description."
