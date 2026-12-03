@@ -183,9 +183,11 @@ _MAX_WAYPOINTS = 25
 
 # Course point types the Course Creator offers
 # (connect.garmin.com/web-data/course-points/coursePointsData.json), minus the
-# start/finish markers and generated distance markers it adds itself, and minus
-# BIKE_SHOP_AND_REPAIR, RESTAURANT, RESTROOM, TRANSPORTATION, WATER_STOP and
-# WINERY_OR_BREWERY, which the save endpoint refuses (HTTP 500 or "deprecated").
+# start/finish markers and generated distance markers it adds itself. The save
+# endpoint refuses some of its names: it knows RESTAURANT and WINERY_OR_BREWERY
+# as RESTAURANTS and WINERY_BREWERY_OR_DISTILLERY, RESTROOM, TRANSPORTATION and
+# WATER_STOP are deprecated for TOILET, TRANSPORT and WATER, and it takes no name
+# found for BIKE_SHOP_AND_REPAIR.
 _COURSE_POINT_TYPES = frozenset(
     """
     GENERIC INFO SERVICE
@@ -196,7 +198,7 @@ _COURSE_POINT_TYPES = frozenset(
     RACE_OBSTACLE_END SUMMIT TUNNEL BRIDGE VALLEY OVERLOOK STORE
     ALERT DANGER OBSTACLE CROSSING STEEP_INCLINE SHARP_CURVE
     CONVENIENCE COFFEE_SHOP PARK BANK_OR_ATM EMERGENCY RECREATION ATTRACTION LODGING
-    SHOPPING COMMUNITY
+    SHOPPING COMMUNITY RESTAURANTS WINERY_BREWERY_OR_DISTILLERY
     """.split()
 )
 # The Creator's limits; devices show at most 15 characters of a point's name.
@@ -231,7 +233,7 @@ class Waypoint(BaseModel):
         None,
         description=(
             "Course point type; GENERIC when a name is given without one. "
-            "Use FOOD for a restaurant or bar."
+            "WINERY_BREWERY_OR_DISTILLERY also suits a bar or pub."
         ),
     )
     note: Optional[str] = Field(
