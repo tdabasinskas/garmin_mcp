@@ -743,9 +743,10 @@ def _post_router(legs, elevations, saved):
     legs = list(legs)
 
     def post(_service, path, **kwargs):
-        if path.startswith("/course-service/course/route/v2"):
+        # garminconnect rejects a path with a query string, so match exactly.
+        if path == "/course-service/course/route/v2":
             return legs.pop(0)
-        if path.startswith("/course-service/course/elevation"):
+        if path == "/course-service/course/elevation":
             return _elevations(*elevations)(**kwargs)
         if path == "/course-service/course":
             return saved
@@ -784,9 +785,11 @@ async def test_create_course_from_waypoints_routes_each_leg(app_with_courses, mo
     calls = mock_garmin_client.client.post.call_args_list
     route_calls = [c for c in calls if c.args[1].startswith("/course-service/course/route/v2")]
     assert len(route_calls) == 2
-    assert "routeType=POPULARITY" in route_calls[0].args[1]
-    assert "courseType=HIKING" in route_calls[0].args[1]
-    assert "avoidUnpavedRoads=true" in route_calls[0].args[1]
+    assert route_calls[0].kwargs["params"] == {
+        "routeType": "POPULARITY",
+        "courseType": "HIKING",
+        "avoidUnpavedRoads": "true",
+    }
     assert route_calls[1].kwargs["json"]["startLat"] == 54.002
 
     payload = calls[-1].kwargs["json"]
@@ -946,10 +949,13 @@ async def test_create_round_trip_course_preview(app_with_courses, mock_garmin_cl
     assert data["status"] == "preview"
     assert data["direction"] == "tailwind"
     assert [a["distance_m"] for a in data["alternatives"]] == [4501.3, 4687.0]
-    path = mock_garmin_client.client.connectapi.call_args.args[0]
-    assert path.startswith("/course-service/course/roundTripRoutes/multiple?")
-    for part in ("distance=5000", "direction=TAILWIND", "courseType=ROAD_CYCLING", "routeType=FREE_FLOW"):
-        assert part in path
+    call = mock_garmin_client.client.connectapi.call_args
+    assert call.args == ("/course-service/course/roundTripRoutes/multiple",)
+    params = call.kwargs["params"]
+    assert params["distance"] == 5000
+    assert params["direction"] == "TAILWIND"
+    assert params["courseType"] == "ROAD_CYCLING"
+    assert params["routeType"] == "FREE_FLOW"
     mock_garmin_client.client.post.assert_not_called()
 
 
