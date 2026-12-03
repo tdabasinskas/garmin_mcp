@@ -15,7 +15,6 @@ import pathlib
 import random
 import sys
 from typing import Annotated, Any, Dict, List, Literal, Optional, Tuple, Union
-from urllib.parse import urlencode
 
 from pydantic import AliasChoices, BaseModel, Field
 from xml.sax.saxutils import escape
@@ -353,10 +352,10 @@ def _parse_waypoints(waypoints: List[Any]) -> List[Dict[str, Any]]:
 
 def _route_leg(client, start, end, route_type: str, course_type: str, avoid: Dict[str, str]):
     """Routed points for one leg, as [{"latitude", "longitude"}, ...]."""
-    query = urlencode({"routeType": route_type, "courseType": course_type, **avoid})
     data = client.client.post(
         "connectapi",
-        f"/course-service/course/route/v2?{query}",
+        "/course-service/course/route/v2",
+        params={"routeType": route_type, "courseType": course_type, **avoid},
         json={
             "startLat": start["latitude"],
             "startLon": start["longitude"],
@@ -383,7 +382,8 @@ def _with_elevation(client, points: List[Dict[str, float]]) -> List[Dict[str, fl
     """Fill in elevations from Garmin's elevation service (as the Creator does)."""
     data = client.client.post(
         "connectapi",
-        "/course-service/course/elevation?smoothingEnabled=true",
+        "/course-service/course/elevation",
+        params={"smoothingEnabled": "true"},
         json=[[p["latitude"], p["longitude"], None] for p in points],
         api=True,
     )
@@ -975,8 +975,9 @@ def register_tools(app):
             activity_type_id, course_type = _check_route_options(activity_type, route_type)
             _parse_waypoints([[start_latitude, start_longitude]] * 2)
 
-            query = urlencode(
-                {
+            data = garmin_client.client.connectapi(
+                "/course-service/course/roundTripRoutes/multiple",
+                params={
                     "startLat": start_latitude,
                     "startLon": start_longitude,
                     "distance": int(distance_km * 1000),
@@ -986,10 +987,7 @@ def register_tools(app):
                     **_avoid_params(
                         avoid_unpaved_roads, avoid_high_traffic_roads, avoid_road_closures
                     ),
-                }
-            )
-            data = garmin_client.client.connectapi(
-                f"/course-service/course/roundTripRoutes/multiple?{query}"
+                },
             )
             loops = [
                 c for c in (data or {}).get("roundTripRouteCourses") or [] if c.get("geoPoints")
