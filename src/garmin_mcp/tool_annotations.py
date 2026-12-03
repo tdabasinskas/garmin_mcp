@@ -20,6 +20,7 @@ ADDITIVE_TOOLS = frozenset(
         "add_jet_lag_trip",
         "add_weigh_in",
         "add_weigh_in_with_timestamps",
+        "copy_workout",
         "create_calendar_event",
         "create_calendar_note",
         "create_course_from_waypoints",
@@ -36,6 +37,7 @@ ADDITIVE_TOOLS = frozenset(
         "push_course_to_device",
         "push_workout_to_device",
         "request_reload",
+        "schedule_training_plan",
         "schedule_week",
         "schedule_workout",
         "schedule_workouts",
@@ -61,6 +63,7 @@ DESTRUCTIVE_TOOLS = frozenset(
         "delete_custom_food",
         "delete_food_log",
         "delete_jet_lag_trip",
+        "delete_training_plan",
         "delete_weigh_ins",
         "delete_workout",
         "delete_workouts",
@@ -85,6 +88,7 @@ DESTRUCTIVE_TOOLS = frozenset(
         "update_calendar_note",
         "update_custom_food",
         "update_jet_lag_trip",
+        "update_workout",
     }
 )
 
@@ -106,6 +110,7 @@ IDEMPOTENT_TOOLS = frozenset(
         "delete_custom_food",
         "delete_food_log",
         "delete_jet_lag_trip",
+        "delete_training_plan",
         "delete_weigh_ins",
         "delete_workout",
         "delete_workouts",
@@ -134,6 +139,7 @@ IDEMPOTENT_TOOLS = frozenset(
         "update_calendar_note",
         "update_custom_food",
         "update_jet_lag_trip",
+        "update_workout",
     }
 )
 
@@ -247,6 +253,7 @@ READ_ONLY_TOOLS = frozenset(
         "get_training_load_balance",
         "get_training_load_trend",
         "get_training_plan_workouts",
+        "get_training_plans",
         "get_training_readiness",
         "get_training_status",
         "get_unit_system",
@@ -261,6 +268,7 @@ READ_ONLY_TOOLS = frozenset(
         "get_workout_by_id",
         "get_workouts",
         "search_foods",
+        "search_training_plans",
     }
 )
 
