@@ -1044,7 +1044,8 @@ async def test_create_round_trip_course_activity_types(
         },
     )
 
-    assert f"courseType={course_type}" in mock_garmin_client.client.connectapi.call_args.args[0]
+    params = mock_garmin_client.client.connectapi.call_args.kwargs["params"]
+    assert params["courseType"] == course_type
     assert mock_garmin_client.client.post.call_args.kwargs["json"]["activityTypePk"] == type_id
 
 
