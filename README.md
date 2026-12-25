@@ -25,13 +25,13 @@ Garmin's API is accessed via the awesome [python-garminconnect](https://github.c
 
 ### Tool Coverage
 
-This MCP server registers **169 tools** across 16 functional modules using [python-garminconnect](https://github.com/cyberjunky/python-garminconnect) (v0.3.22):
+This MCP server registers **186 tools** across 17 functional modules using [python-garminconnect](https://github.com/cyberjunky/python-garminconnect) (v0.3.22):
 
 - ✅ Activity Management (23 tools) - includes write tools for type, description, event type, perceived effort, feel, and exercise sets
 - ✅ Health & Wellness (33 tools) - includes custom lightweight summary tools
 - ✅ Training & Performance (20 tools) - includes CTL/ATL/TSB, HRV, VO2 max, respiration trends, and power zones / FTP updates
 - ✅ Workouts (22 tools) - includes editing, copying, rescheduling and validating workouts, and scheduling Garmin's training plans
-- ✅ Devices (7 tools) - includes sending a workout to a device
+- ✅ Devices (11 tools) - includes sending a workout or a course to a device and checking or clearing what is waiting to sync
 - ✅ Gear Management (3 tools)
 - ✅ Weight Tracking (5 tools)
 - ✅ Challenges & Badges (9 tools)
@@ -39,11 +39,12 @@ This MCP server registers **169 tools** across 16 functional modules using [pyth
 - ✅ Women's Health (3 tools)
 - ✅ User Profile (6 tools)
 - ✅ High-Level Workout Builders (8 tools) - preview, create and schedule workouts without writing JSON
-- ✅ Courses (5 tools) - list / get details / upload GPX as course / download GPX / delete course
+- ✅ Courses (7 tools) - list / get details / upload GPX as course / create a routed course from waypoints or a round trip / download GPX / delete course
 - ✅ Activity Analysis (4 tools) - FIT file parsing, resampled FIT streams, Power Duration Curve; requires power meter and/or Di2
 - ✅ Activity File Downloads (2 tools) - download activity files in FIT, GPX, TCX, or CSV format
 - ✅ Data Management (3 tools) - upload body composition, hydration, and blood pressure
 - ✅ Calendar Events (8 tools) - read, create, update, and delete races, other events, and notes
+- ✅ Jet Lag Adviser (5 tools) - trips, flights, and daily light / sleep / activity guidance
 
 The tool list is generated from these registrations by `scripts/generate_dxt_tools.py` and included in `dxt/manifest.json`. Activity Analysis and Activity File Downloads share one module.
 
@@ -149,7 +150,7 @@ If you need any of these endpoints, please [open an issue](https://github.com/Ta
 
 ## Tool Filtering
 
-This server registers 169 tools by default, which is a lot of context for an
+This server registers 186 tools by default, which is a lot of context for an
 LLM to carry in every session. You can expose only the tools you need with
 three optional environment variables:
 
@@ -169,9 +170,9 @@ stops the server at startup with the list of known profiles.
 | Profile | Tools | What it covers |
 |---|---:|---|
 | `minimal` | 20 | Recent activities with splits, daily stats, sleep, HRV, stress, body battery, training readiness and status |
-| `health` | 53 | Every health_wellness tool plus weight, body composition, blood pressure, hydration, women's health, fitness age, HRV and respiration trends |
-| `activities` | 42 | Activity list, detail, splits and edits; FIT analysis and power curve; gear; courses |
-| `workouts` | 35 | Workout library, upload, validate, schedule and delete; the high-level builders; the calendar |
+| `health` | 58 | Every health_wellness tool plus weight, body composition, blood pressure, hydration, women's health, fitness age, HRV and respiration trends, jet lag |
+| `activities` | 47 | Activity list, detail, splits and edits; FIT analysis and power curve; gear; courses |
+| `workouts` | 42 | Workout library, upload, validate, schedule and delete; the high-level builders; the calendar |
 | `training` | 40 | Training status, load, effect, VO2max, FTP and power zones (read and update), lactate threshold, endurance and hill scores, readiness, recovery time, personal records, race predictions, goals, badges |
 | `nutrition` | 23 | Food log, custom foods, daily nutrition settings, hydration, energy balance |
 
