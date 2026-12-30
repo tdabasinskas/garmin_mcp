@@ -1,6 +1,6 @@
 """Built-in tool profiles for GARMIN_TOOL_PROFILE.
 
-The server registers 187 tools. A profile narrows that to one area so an LLM
+The server registers 190 tools. A profile narrows that to one area so an LLM
 client carries less context, without the user having to list tool names in
 GARMIN_ENABLED_TOOLS. Each profile is a set of registered tool names; a unit
 test checks every name here against the tools the modules actually register,
@@ -151,6 +151,9 @@ ACTIVITIES_TOOLS = CORE_TOOLS | frozenset(
         "get_courses",
         "create_course_from_waypoints",
         "create_round_trip_course",
+        "get_device_message_queue",
+        "push_course_to_device",
+        "remove_device_message",
         "set_course_privacy",
         "upload_course",
     }
