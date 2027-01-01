@@ -57,7 +57,9 @@ ADDITIVE_TOOLS = frozenset(
 # they are deliberately not marked read-only either.
 DESTRUCTIVE_TOOLS = frozenset(
     {
+        "clear_lifestyle_behavior_log",
         "delete_activity",
+        "delete_blood_pressure",
         "delete_calendar_event",
         "delete_calendar_note",
         "delete_course",
@@ -71,6 +73,7 @@ DESTRUCTIVE_TOOLS = frozenset(
         "download_activity_file",
         "download_course_gpx",
         "download_workout",
+        "log_lifestyle_behavior",
         "remove_device_message",
         "remove_gear_from_activity",
         "reschedule_workout",
@@ -80,6 +83,7 @@ DESTRUCTIVE_TOOLS = frozenset(
         "set_activity_feel",
         "set_activity_name",
         "set_activity_type",
+        "set_pool_swim_length_count",
         "set_course_privacy",
         "set_heart_rate_zones",
         "set_power_zones",
@@ -106,6 +110,7 @@ DESTRUCTIVE_TOOLS = frozenset(
 IDEMPOTENT_TOOLS = frozenset(
     {
         "add_gear_to_activity",
+        "clear_lifestyle_behavior_log",
         "delete_activity",
         "delete_calendar_event",
         "delete_calendar_note",
@@ -120,6 +125,7 @@ IDEMPOTENT_TOOLS = frozenset(
         "download_activity_file",
         "download_course_gpx",
         "download_workout",
+        "log_lifestyle_behavior",
         "remove_device_message",
         "remove_gear_from_activity",
         "request_reload",
@@ -132,6 +138,7 @@ IDEMPOTENT_TOOLS = frozenset(
         "set_activity_feel",
         "set_activity_name",
         "set_activity_type",
+        "set_pool_swim_length_count",
         "set_course_privacy",
         "set_fit_download_dir",
         "set_heart_rate_zones",
@@ -225,6 +232,7 @@ READ_ONLY_TOOLS = frozenset(
         "get_jet_lag_status",
         "get_jet_lag_trips",
         "get_lactate_threshold",
+        "get_lifestyle_behaviors",
         "get_lifestyle_logging_data",
         "get_lifestyle_logging_range",
         "get_menstrual_calendar_data",
